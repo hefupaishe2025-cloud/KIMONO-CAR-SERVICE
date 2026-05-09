@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Kyoto Guest Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory: #faf6ef;
+  --ivory2: #f3ede2;
+  --navy: #1e2d4a;
+  --navy-light: #2c4068;
+  --gold: #b8893a;
+  --gold-light: #d4a85a;
+  --rose: #c9847a;
+  --text: #2a2520;
+  --text-muted: #7a6f65;
+  --border: #ddd5c8;
+  --white: #ffffff;
+  --shadow: 0 4px 24px rgba(30,45,74,0.10);
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
+  background: var(--ivory);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+body[lang="zh-TW"] { font-family: 'Noto Sans SC', 'Noto Sans', sans-serif; }
+body[lang="ja"] { font-family: 'Noto Sans JP', 'Noto Sans', sans-serif; }
+body[lang="ko"] { font-family: 'Noto Sans KR', 'Noto Sans', sans-serif; }
+
+/* LANG SWITCHER */
+.lang-bar {
+  background: var(--navy);
+  padding: 8px 16px;
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.7);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.lang-btn.active, .lang-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+  padding: 32px 20px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,137,58,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.hero-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+}
+.hero-deco {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 14px auto 0;
+}
+
+/* SERVICE TABS */
+.tab-wrap {
+  display: flex;
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.tab-btn {
+  flex: 1;
+  padding: 14px 8px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 3px solid transparent;
+}
+.tab-btn .tab-icon { font-size: 22px; }
+.tab-btn.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+  background: rgba(255,255,255,0.04);
+}
+
+/* PANEL */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* SECTION */
+.section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* FORM ELEMENTS */
+.form-row {
+  margin-bottom: 14px;
+}
+.form-row:last-child { margin-bottom: 0; }
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.3px;
+}
+input[type="text"],
+input[type="date"],
+input[type="email"],
+select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--ivory);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,137,58,0.12);
+  background: white;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a6f65' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+textarea { resize: vertical; min-height: 70px; }
+
+/* OPTION CHIPS (charter type) */
+.type-select {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.type-btn {
+  flex: 1;
+  padding: 12px 8px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.type-btn .type-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+.type-btn .type-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.type-btn.active {
+  border-color: var(--gold);
+  background: #fdf8ef;
+}
+.type-btn.active .type-label { color: var(--gold); }
+
+/* PRICE BOX */
+.price-box {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 14px 0;
+  text-align: center;
+}
+.price-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 6px;
+}
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+.price-note {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.price-breakdown {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: left;
+}
+.price-breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  padding: 2px 0;
+}
+.price-consult {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+/* VIA CITIES */
+.via-list { display: flex; flex-direction: column; gap: 8px; }
+.via-row { display: flex; gap: 8px; align-items: center; }
+.via-row select { flex: 1; }
+.remove-via {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 10px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.remove-via:hover { border-color: var(--rose); color: var(--rose); }
+.add-via-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 6px;
+  transition: all 0.2s;
+}
+.add-via-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* OPTIONAL CHECKBOXES */
+.check-group { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--ivory);
+}
+.check-item:has(input:checked) {
+  border-color: var(--gold);
+  background: #fdf8ef;
+}
+.check-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+.check-item-label { font-size: 13px; flex: 1; }
+.check-item-price { font-size: 12px; color: var(--gold); font-weight: 500; }
+
+/* TRANSFER ROUTES */
+.route-grid { display: flex; flex-direction: column; gap: 8px; }
+.route-item {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.route-item.selected { border-color: var(--gold); background: #fdf8ef; }
+.route-item input[type="radio"] { display: none; }
+.route-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.route-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.route-price { font-size: 12px; color: var(--gold); font-weight: 500; text-align: right; }
+.route-price-note { font-size: 10px; color: var(--text-muted); }
+
+/* NOTICE BOX */
+.notice {
+  background: #fdf8ef;
+  border: 1px solid #e8d5aa;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 12px;
+  color: #7a5c20;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+.notice-icon { flex-shrink: 0; font-size: 14px; }
+
+/* SUBMIT */
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: left 0.4s;
+}
+.submit-btn:hover::after { left: 100%; }
+.submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,45,74,0.3); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(30,45,74,0.6);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn {
+  from { transform: scale(0.92) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-icon { font-size: 48px; margin-bottom: 14px; }
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.modal-msg { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+.modal-close {
+  padding: 11px 28px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* DIVIDER */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* INFO CHIPS */
+.info-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.chip {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--ivory2);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* HIDDEN */
+.hidden { display: none !important; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--ivory2);
+  border-top: 1px solid var(--border);
+}
+
+/* SPINNER */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* RESP */
+@media (max-width: 360px) {
+  .form-row-2 { grid-template-columns: 1fr; }
+  .hero-title { font-size: 24px; }
+}
+</style>
+</head>
+<body lang="en">
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+  <button class="lang-btn" onclick="setLang('zh-TW')">繁中</button>
+  <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+  <button class="lang-btn" onclick="setLang('es')">ES</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label" data-i18n="heroLabel">Optional Guest Services</div>
+  <div class="hero-title" data-i18n="heroTitle">Kyoto Experience</div>
+  <div class="hero-sub" data-i18n="heroSub">Kimono · Private Charter · Airport Transfer</div>
+  <div class="hero-deco"></div>
+</div>
+
+<!-- TABS -->
+<div class="tab-wrap">
+  <button class="tab-btn active" onclick="switchTab('kimono')">
+    <span class="tab-icon">👘</span>
+    <span data-i18n="tabKimono">Kimono</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('charter')">
+    <span class="tab-icon">🚐</span>
+    <span data-i18n="tabCharter">Charter Car</span>
+  </button>
+</div>
+
+<!-- ===== KIMONO PANEL ===== -->
+<div id="panel-kimono" class="panel active">
+<div class="section">
+  <div class="section-title" data-i18n="kimonoTitle">Kimono Experience</div>
+  <div class="section-desc" data-i18n="kimonoDesc">Book your kimono experience with our partner shops. You'll receive a 10% discount through our reservation service. Style selection is done in-store.</div>
+
+  <div class="info-chips">
+    <span class="chip">🕘 9:00–17:30</span>
+    <span class="chip">🌸 <span data-i18n="chipDiscount">10% Off</span></span>
+    <span class="chip">🌏 <span data-i18n="chipLang">Chinese staff</span></span>
+  </div>
+
+  <form id="kimono-form">
+  <!-- DATE & TIME -->
+  <div class="card">
+    <div class="card-title" data-i18n="kimonoCardDate">Date & Time</div>
+    <div class="form-row-2">
+      <div>
+        <label data-i18n="labelDate">Preferred Date</label>
+        <input type="date" id="k-date" required>
+      </div>
+      <div>
+        <label data-i18n="labelTimeSlot">Arrival Time</label>
+        <select id="k-time" required>
+          <option value="" data-i18n="optSelect">— Select —</option>
+          <option value="9:00–10:00">9:00 – 10:00</option>
+          <option value="10:00–11:00">10:00 – 11:00</option>
+          <option value="11:00–12:00">11:00 – 12:00</option>
+          <option value="12:00–14:00">12:00 – 14:00</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEOPLE -->
+  <div class="card">
+    <div class="card-title" data-i18n="kimonoCardPeople">Number of People</div>
+    <div class="form-row-2">
+      <div>
+        <label data-i18n="labelFemale">👩 Female Adults</label>
+        <select id="k-female">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="labelMale">👨 Male Adults</label>
+        <select id="k-male">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelChildren">🧒 Children (under 12)</label>
+      <select id="k-children">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- STORE -->
+  <div class="card">
+    <div class="card-title" data-i18n="kimonoCardStore">Shop Selection</div>
+    <div class="notice">
+      <span class="notice-icon">💡</span>
+      <span data-i18n="kimonoStoreNote">Style selection is done in-store. Each shop has ~1,000 kimono styles. No need to decide the style when booking.</span>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelStore">Preferred Shop</label>
+      <select id="k-store" required>
+        <option value="" data-i18n="optSelect">— Select —</option>
+        <option value="水木 Mizuki">水木 Mizuki（左京区大菊町）</option>
+        <option value="麗 清水店 Rei Kiyomizu">麗 清水店 Rei – Kiyomizu</option>
+        <option value="麗 祇園店 Rei Gion">麗 祇園店 Rei – Gion</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- OPTIONS -->
+  <div class="card">
+    <div class="card-title" data-i18n="kimonoCardOptions">Add-on Options</div>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="k-hair">
+        <span class="check-item-label" data-i18n="optionHair">Hair Styling</span>
+        <span class="check-item-price">+¥1,580–1,650</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="k-makeup">
+        <span class="check-item-label" data-i18n="optionMakeup">Full Makeup</span>
+        <span class="check-item-price">+¥4,400–5,800</span>
+      </label>
+    </div>
+    <div style="margin-top:10px">
+      <label data-i18n="labelNotes">Special Requests</label>
+      <textarea id="k-notes" rows="2" data-i18n-placeholder="placeholderNotes"></textarea>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <div class="card-title" data-i18n="cardContact">Contact Info</div>
+    <div class="form-row">
+      <label data-i18n="labelName">Name</label>
+      <input type="text" id="k-name" required data-i18n-placeholder="placeholderName">
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelContact">WeChat / WhatsApp / LINE</label>
+      <input type="text" id="k-contact" required data-i18n-placeholder="placeholderContact">
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelEmail">Email (optional)</label>
+      <input type="email" id="k-email" data-i18n-placeholder="placeholderEmail">
+    </div>
+  </div>
+
+  <button type="submit" class="submit-btn" data-i18n="btnSubmitKimono">Submit Kimono Request</button>
+  </form>
+</div>
+</div><!-- end kimono panel -->
+
+
+<!-- ===== CHARTER PANEL ===== -->
+<div id="panel-charter" class="panel">
+<div class="section">
+  <div class="section-title" data-i18n="charterTitle">Charter Car Service</div>
+  <div class="section-desc" data-i18n="charterDesc">Private car service for airport transfers and sightseeing tours. Chinese-speaking driver. All tolls, fuel and parking included.</div>
+
+  <!-- TYPE SELECT -->
+  <div class="type-select">
+    <button class="type-btn active" onclick="setCharterType('tour')" id="type-tour-btn">
+      <span class="type-icon">🗺️</span>
+      <span class="type-label" data-i18n="typeTour">Day Tour</span>
+    </button>
+    <button class="type-btn" onclick="setCharterType('transfer')" id="type-transfer-btn">
+      <span class="type-icon">✈️</span>
+      <span class="type-label" data-i18n="typeTransfer">Airport / Station Transfer</span>
+    </button>
+  </div>
+
+  <!-- TOUR FORM -->
+  <form id="tour-form">
+  <div id="tour-section">
+
+  <div class="card">
+    <div class="card-title" data-i18n="tourCardDate">Date & Duration</div>
+    <div class="form-row-2">
+      <div>
+        <label data-i18n="labelDate">Start Date</label>
+        <input type="date" id="t-date" required oninput="calcTourPrice()">
+      </div>
+      <div>
+        <label data-i18n="labelDays">Number of Days</label>
+        <select id="t-days" onchange="calcTourPrice()">
+          <option value="1">1 <span data-i18n="unitDay">day</span></option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="tourCardRoute">Route</div>
+    <div class="form-row">
+      <label data-i18n="labelDeparture">Departure City</label>
+      <select id="t-depart" required onchange="calcTourPrice()">
+        <option value="" data-i18n="optSelect">— Select —</option>
+        <option value="京都 Kyoto" data-i18n="cityKyoto">Kyoto</option>
+        <option value="大阪 Osaka" data-i18n="cityOsaka">Osaka</option>
+        <option value="奈良 Nara" data-i18n="cityNara">Nara</option>
+        <option value="神戸 Kobe" data-i18n="cityKobe">Kobe</option>
+        <option value="名古屋 Nagoya" data-i18n="cityNagoya">Nagoya</option>
+        <option value="広島 Hiroshima" data-i18n="cityHiroshima">Hiroshima</option>
+        <option value="東京 Tokyo" data-i18n="cityTokyo">Tokyo</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelVia">Via Cities (optional)</label>
+      <div class="via-list" id="via-list"></div>
+      <button type="button" class="add-via-btn" onclick="addVia()" data-i18n="btnAddVia">＋ Add a via city</button>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelDestination">End City</label>
+      <select id="t-dest" required onchange="calcTourPrice()">
+        <option value="" data-i18n="optSelect">— Select —</option>
+        <option value="京都 Kyoto" data-i18n="cityKyoto">Kyoto</option>
+        <option value="大阪 Osaka" data-i18n="cityOsaka">Osaka</option>
+        <option value="奈良 Nara" data-i18n="cityNara">Nara</option>
+        <option value="神戸 Kobe" data-i18n="cityKobe">Kobe</option>
+        <option value="名古屋 Nagoya" data-i18n="cityNagoya">Nagoya</option>
+        <option value="広島 Hiroshima" data-i18n="cityHiroshima">Hiroshima</option>
+        <option value="東京 Tokyo" data-i18n="cityTokyo">Tokyo</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="tourCardVehicle">Vehicle & Passengers</div>
+    <div class="form-row">
+      <label data-i18n="labelCarType">Vehicle Type</label>
+      <select id="t-cartype" onchange="calcTourPrice()">
+        <option value="7" data-i18n="car7">7-Seater (Alphard) — base</option>
+        <option value="10" data-i18n="car10">10-Seater (Hiace) +¥5,000</option>
+        <option value="14" data-i18n="car14">14-Seater +¥20,000</option>
+        <option value="14+" data-i18n="car14p">14+ Seater — Contact us</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelNumVehicles">Number of Vehicles</label>
+      <select id="t-vehicles" onchange="calcTourPrice()">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+    </div>
+    <div class="form-row-2">
+      <div>
+        <label data-i18n="labelAdults">Adults</label>
+        <select id="t-adults" onchange="calcTourPrice()">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+          <option value="13">13</option>
+          <option value="14">14</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="labelLuggage">Luggage (24" bags)</label>
+        <select id="t-luggage">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE BOX -->
+  <div class="price-box" id="tour-price-box">
+    <div class="price-label" data-i18n="priceLabel">Estimated Price</div>
+    <div id="tour-price-display" class="price-amount">—</div>
+    <div id="tour-price-breakdown" class="price-breakdown" style="display:none"></div>
+    <div class="price-note" data-i18n="priceNote">Reference only. Final price confirmed upon booking. Includes all tolls, fuel & parking.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="cardNotes">Notes</div>
+    <textarea id="t-notes" rows="2" data-i18n-placeholder="placeholderTourNotes"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="cardContact">Contact Info</div>
+    <div class="form-row">
+      <label data-i18n="labelName">Name</label>
+      <input type="text" id="t-name" required data-i18n-placeholder="placeholderName">
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelContact">WeChat / WhatsApp / LINE</label>
+      <input type="text" id="t-contact" required data-i18n-placeholder="placeholderContact">
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelEmail">Email (optional)</label>
+      <input type="email" id="t-email" data-i18n-placeholder="placeholderEmail">
+    </div>
+  </div>
+
+  <button type="submit" class="submit-btn" data-i18n="btnSubmitTour">Submit Tour Request</button>
+  </div>
+  </form>
+
+  <!-- TRANSFER FORM -->
+  <form id="transfer-form" class="hidden">
+  <div id="transfer-section">
+
+  <div class="card">
+    <div class="card-title" data-i18n="transferCardRoute">Select Route</div>
+    <div class="notice">
+      <span class="notice-icon">ℹ️</span>
+      <span data-i18n="transferRouteNote">Price is the same for both directions. Please specify direction in the notes field.</span>
+    </div>
+    <div class="route-grid" id="route-grid">
+      <label class="route-item" onclick="selectRoute(this, 'kix-osaka', 20000, 25000)">
+        <input type="radio" name="route" value="kix-osaka">
+        <div>
+          <div class="route-name" data-i18n="routeKixOsaka">Kansai Airport ⇔ Osaka</div>
+          <div class="route-sub" data-i18n="routeKixOsakaSub">KIX ⇔ Osaka city center</div>
+        </div>
+        <div class="route-price">
+          <div>7座 ¥20,000</div>
+          <div>10座 ¥25,000</div>
+        </div>
+      </label>
+      <label class="route-item" onclick="selectRoute(this, 'kix-kyoto', 30000, 35000)">
+        <input type="radio" name="route" value="kix-kyoto">
+        <div>
+          <div class="route-name" data-i18n="routeKixKyoto">Kansai Airport ⇔ Kyoto</div>
+          <div class="route-sub" data-i18n="routeKixKyotoSub">KIX ⇔ Kyoto city center</div>
+        </div>
+        <div class="route-price">
+          <div>7座 ¥30,000</div>
+          <div>10座 ¥35,000</div>
+        </div>
+      </label>
+      <label class="route-item" onclick="selectRoute(this, 'osaka-kyoto', 20000, 25000)">
+        <input type="radio" name="route" value="osaka-kyoto">
+        <div>
+          <div class="route-name" data-i18n="routeOsakaKyoto">Osaka ⇔ Kyoto</div>
+          <div class="route-sub" data-i18n="routeOsakaKyotoSub">Osaka ⇔ Kyoto city center</div>
+        </div>
+        <div class="route-price">
+          <div>7座 ¥20,000</div>
+          <div>10座 ¥25,000</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="transferCardVehicle">Vehicle & Passengers</div>
+    <div class="form-row">
+      <label data-i18n="labelCarType">Vehicle Type</label>
+      <select id="tr-cartype" onchange="calcTransferPrice()">
+        <option value="7" data-i18n="car7">7-Seater (Alphard)</option>
+        <option value="10" data-i18n="car10t">10-Seater (Hiace)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelTransferDir">Direction</label>
+      <select id="tr-dir">
+        <option value="to-dest" data-i18n="dirToB">From A → To B</option>
+        <option value="to-origin" data-i18n="dirToA">From B → To A</option>
+      </select>
+    </div>
+    <div class="form-row-2">
+      <div>
+        <label data-i18n="labelAdults">Adults</label>
+        <select id="tr-adults">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="labelLuggage">Luggage (24" bags)</label>
+        <select id="tr-luggage">
+          <option>0</option><option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="transferCardFlight">Date, Time & Flight</div>
+    <div class="form-row-2">
+      <div>
+        <label data-i18n="labelDate">Date</label>
+        <input type="date" id="tr-date" required>
+      </div>
+      <div>
+        <label data-i18n="labelTime">Time</label>
+        <input type="text" id="tr-time" placeholder="e.g. 14:30">
+      </div>
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelFlight">Flight Number (if applicable)</label>
+      <input type="text" id="tr-flight" placeholder="e.g. JL001" style="text-transform:uppercase">
+    </div>
+  </div>
+
+  <!-- TRANSFER PRICE BOX -->
+  <div class="price-box" id="transfer-price-box">
+    <div class="price-label" data-i18n="priceLabel">Estimated Price</div>
+    <div id="transfer-price-display" class="price-amount">—</div>
+    <div class="price-note" data-i18n="priceNote">Reference only. Final price confirmed upon booking. Includes all tolls, fuel & parking.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="cardNotes">Notes</div>
+    <textarea id="tr-notes" rows="2" data-i18n-placeholder="placeholderTransferNotes"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="cardContact">Contact Info</div>
+    <div class="form-row">
+      <label data-i18n="labelName">Name</label>
+      <input type="text" id="tr-name" required data-i18n-placeholder="placeholderName">
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelContact">WeChat / WhatsApp / LINE</label>
+      <input type="text" id="tr-contact" required data-i18n-placeholder="placeholderContact">
+    </div>
+    <div class="form-row">
+      <label data-i18n="labelEmail">Email (optional)</label>
+      <input type="email" id="tr-email" data-i18n-placeholder="placeholderEmail">
+    </div>
+  </div>
+
+  <button type="submit" class="submit-btn" data-i18n="btnSubmitTransfer">Submit Transfer Request</button>
+  </div>
+  </form>
+
+</div>
+</div><!-- end charter panel -->
+
+<div class="footer">
+  <span data-i18n="footerText">Kyoto Guest Services · Questions? Contact us via WeChat or WhatsApp</span>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <div class="modal-title" data-i18n="modalTitle">Request Received!</div>
+    <div class="modal-msg" data-i18n="modalMsg">Thank you! We will contact you shortly to confirm your booking details.</div>
+    <button class="modal-close" onclick="closeModal()" data-i18n="modalClose">OK</button>
+  </div>
+</div>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {
+  en: {
+    heroLabel: "Optional Guest Services",
+    heroTitle: "Kyoto Experience",
+    heroSub: "Kimono · Private Charter · Airport Transfer",
+    tabKimono: "Kimono",
+    tabCharter: "Charter Car",
+    kimonoTitle: "Kimono Experience",
+    kimonoDesc: "Book a kimono experience at our partner shops. You'll enjoy a 10% discount. Style is chosen in-store — ~1,000 styles available.",
+    chipDiscount: "10% Off",
+    chipLang: "Chinese Staff",
+    kimonoCardDate: "Date & Time",
+    labelDate: "Preferred Date",
+    labelTimeSlot: "Arrival Time",
+    kimonoCardPeople: "Number of People",
+    labelFemale: "👩 Female Adults",
+    labelMale: "👨 Male Adults",
+    labelChildren: "🧒 Children (under 12)",
+    kimonoCardStore: "Shop Selection",
+    kimonoStoreNote: "Styles are chosen at the store. Each shop has ~1,000 kimono styles. No need to decide in advance.",
+    labelStore: "Preferred Shop",
+    kimonoCardOptions: "Add-on Options",
+    optionHair: "Hair Styling",
+    optionMakeup: "Full Makeup",
+    labelNotes: "Special Requests",
+    placeholderNotes: "Any requests or questions...",
+    cardContact: "Contact Info",
+    labelName: "Your Name",
+    placeholderName: "Your name",
+    labelContact: "WeChat / WhatsApp / LINE",
+    placeholderContact: "Your ID or number",
+    labelEmail: "Email (optional)",
+    placeholderEmail: "your@email.com",
+    btnSubmitKimono: "Submit Kimono Request",
+    charterTitle: "Charter Car Service",
+    charterDesc: "Private car for airport transfers and sightseeing. Chinese-speaking driver. All tolls, fuel & parking included.",
+    typeTour: "Day Tour",
+    typeTransfer: "Airport / Station Transfer",
+    tourCardDate: "Date & Duration",
+    labelDays: "Number of Days",
+    unitDay: "day",
+    tourCardRoute: "Route",
+    labelDeparture: "Departure City",
+    labelVia: "Via Cities (optional)",
+    labelDestination: "End City",
+    btnAddVia: "+ Add a via city",
+    tourCardVehicle: "Vehicle & Passengers",
+    labelCarType: "Vehicle Type",
+    car7: "7-Seater (Alphard) — base",
+    car10: "10-Seater (Hiace) +¥5,000/day",
+    car14: "14-Seater +¥20,000/day",
+    car14p: "14+ Seater — Contact us",
+    car10t: "10-Seater (Hiace)",
+    labelNumVehicles: "Number of Vehicles",
+    labelAdults: "Adults",
+    labelLuggage: "Luggage (24\" bags)",
+    priceLabel: "Estimated Price",
+    priceNote: "Reference only. Final price confirmed upon booking. All tolls, fuel & parking included.",
+    cardNotes: "Notes",
+    placeholderTourNotes: "Preferred itinerary, special requests...",
+    placeholderTransferNotes: "e.g. direction: airport → hotel, any special needs...",
+    transferCardRoute: "Select Route",
+    transferRouteNote: "Price is the same for both directions. Please specify direction in notes.",
+    routeKixOsaka: "Kansai Airport ⇔ Osaka",
+    routeKixOsakaSub: "KIX ⇔ Osaka city center",
+    routeKixKyoto: "Kansai Airport ⇔ Kyoto",
+    routeKixKyotoSub: "KIX ⇔ Kyoto city center",
+    routeOsakaKyoto: "Osaka ⇔ Kyoto",
+    routeOsakaKyotoSub: "Osaka ⇔ Kyoto city center",
+    transferCardVehicle: "Vehicle & Passengers",
+    labelTransferDir: "Direction",
+    dirToB: "A → B (first option)",
+    dirToA: "B → A (reverse)",
+    transferCardFlight: "Date, Time & Flight",
+    labelTime: "Time",
+    labelFlight: "Flight Number (if applicable)",
+    btnSubmitTransfer: "Submit Transfer Request",
+    btnSubmitTour: "Submit Tour Request",
+    optSelect: "— Select —",
+    cityKyoto: "Kyoto 京都",
+    cityOsaka: "Osaka 大阪",
+    cityNara: "Nara 奈良",
+    cityKobe: "Kobe 神戸",
+    cityNagoya: "Nagoya 名古屋",
+    cityHiroshima: "Hiroshima 広島",
+    cityTokyo: "Tokyo 東京",
+    modalTitle: "Request Received!",
+    modalMsg: "Thank you! We will contact you within 24 hours to confirm your booking.",
+    modalClose: "OK",
+    footerText: "Kyoto Guest Services · Questions? Contact us via WeChat or WhatsApp",
+    pricePerDay: "per day",
+    totalPrice: "Total",
+    baseFee: "Base fee",
+    crossCityFee: "Cross-city surcharge",
+    carTypeFee: "Vehicle upgrade",
+    daysFee: "× days",
+    vehiclesFee: "× vehicles",
+    consultMsg: "Please contact us for a quote",
+    removing: "Remove",
+  },
+  ja: {
+    heroLabel: "オプショナルサービス",
+    heroTitle: "京都体験",
+    heroSub: "着物体験 · 貸切観光 · 空港送迎",
+    tabKimono: "着物体験",
+    tabCharter: "貸切車",
+    kimonoTitle: "着物レンタル予約",
+    kimonoDesc: "提携店での着物体験をご予約いただけます。当サービス経由で10%割引。スタイルはお店でご選択ください。",
+    chipDiscount: "10%割引",
+    chipLang: "中国語対応スタッフ在籍",
+    kimonoCardDate: "日時",
+    labelDate: "ご希望の日付",
+    labelTimeSlot: "来店時間",
+    kimonoCardPeople: "人数",
+    labelFemale: "👩 女性（大人）",
+    labelMale: "👨 男性（大人）",
+    labelChildren: "🧒 お子様（12歳以下）",
+    kimonoCardStore: "店舗選択",
+    kimonoStoreNote: "着物のスタイルはお店でお選びいただけます。各店舗約1,000種類のスタイルをご用意しています。",
+    labelStore: "ご希望の店舗",
+    kimonoCardOptions: "オプション",
+    optionHair: "ヘアセット",
+    optionMakeup: "メイクアップ",
+    labelNotes: "ご要望・備考",
+    placeholderNotes: "ご要望があればご記入ください",
+    cardContact: "ご連絡先",
+    labelName: "お名前",
+    placeholderName: "お名前",
+    labelContact: "WeChat / WhatsApp / LINE",
+    placeholderContact: "IDまたは電話番号",
+    labelEmail: "メール（任意）",
+    placeholderEmail: "メールアドレス",
+    btnSubmitKimono: "着物予約を申し込む",
+    charterTitle: "貸切車サービス",
+    charterDesc: "空港送迎や観光ツアーに対応した貸切専用車。中国語対応ドライバー。高速代・燃料費・駐車場代込み。",
+    typeTour: "観光ツアー",
+    typeTransfer: "空港・駅送迎",
+    tourCardDate: "日程",
+    labelDays: "日数",
+    unitDay: "日",
+    tourCardRoute: "ルート",
+    labelDeparture: "出発地",
+    labelVia: "経由地（任意）",
+    labelDestination: "終着地",
+    btnAddVia: "＋ 経由地を追加",
+    tourCardVehicle: "車種・乗客",
+    labelCarType: "車種",
+    car7: "7人乗り（アルファード）— 基本",
+    car10: "10人乗り（ハイエース）+¥5,000/日",
+    car14: "14人乗り +¥20,000/日",
+    car14p: "14人乗り以上 — ご相談",
+    car10t: "10人乗り（ハイエース）",
+    labelNumVehicles: "台数",
+    labelAdults: "大人",
+    labelLuggage: "荷物（24インチ）",
+    priceLabel: "概算料金",
+    priceNote: "目安の金額です。確定料金は予約確認後にご案内します。高速・燃料・駐車場込み。",
+    cardNotes: "備考",
+    placeholderTourNotes: "ご希望のルート、特別なご要望など",
+    placeholderTransferNotes: "例：方向（空港→ホテル）、その他ご要望",
+    transferCardRoute: "ルートを選択",
+    transferRouteNote: "往路・復路ともに同料金です。方向は備考欄にご記入ください。",
+    routeKixOsaka: "関西空港 ⇔ 大阪",
+    routeKixOsakaSub: "KIX ⇔ 大阪市内",
+    routeKixKyoto: "関西空港 ⇔ 京都",
+    routeKixKyotoSub: "KIX ⇔ 京都市内",
+    routeOsakaKyoto: "大阪 ⇔ 京都",
+    routeOsakaKyotoSub: "大阪 ⇔ 京都市内",
+    transferCardVehicle: "車種・乗客",
+    labelTransferDir: "方向",
+    dirToB: "A → B",
+    dirToA: "B → A",
+    transferCardFlight: "日時・フライト情報",
+    labelTime: "時間",
+    labelFlight: "フライト番号（あれば）",
+    btnSubmitTransfer: "送迎予約を申し込む",
+    btnSubmitTour: "ツアー予約を申し込む",
+    optSelect: "— 選択 —",
+    cityKyoto: "京都",
+    cityOsaka: "大阪",
+    cityNara: "奈良",
+    cityKobe: "神戸",
+    cityNagoya: "名古屋",
+    cityHiroshima: "広島",
+    cityTokyo: "東京",
+    modalTitle: "申し込みを受け付けました",
+    modalMsg: "ありがとうございます！24時間以内にご連絡いたします。",
+    modalClose: "閉じる",
+    footerText: "京都ゲストサービス · お問い合わせはWeChat・WhatsAppへ",
+    pricePerDay: "/ 日",
+    totalPrice: "合計",
+    baseFee: "基本料金",
+    crossCityFee: "跨都市追加",
+    carTypeFee: "車種アップグレード",
+    daysFee: "× 日数",
+    vehiclesFee: "× 台数",
+    consultMsg: "お問い合わせください",
+    removing: "削除",
+  },
+  "zh-TW": {
+    heroLabel: "附加服務",
+    heroTitle: "京都體驗",
+    heroSub: "和服體驗 · 包車遊 · 機場接送",
+    tabKimono: "和服體驗",
+    tabCharter: "包車服務",
+    kimonoTitle: "和服體驗預訂",
+    kimonoDesc: "透過我們代訂合作店家的和服體驗，可享受9折優惠。和服款式在店內選擇，各店有近千種款式。",
+    chipDiscount: "9折優惠",
+    chipLang: "中文服務人員",
+    kimonoCardDate: "日期與時間",
+    labelDate: "預計到店日期",
+    labelTimeSlot: "預計到店時段",
+    kimonoCardPeople: "人數",
+    labelFemale: "👩 女性成人",
+    labelMale: "👨 男性成人",
+    labelChildren: "🧒 兒童（12歲以下）",
+    kimonoCardStore: "選擇店家",
+    kimonoStoreNote: "和服款式在店內選擇，無需提前確認。各店備有約1,000款和服，可試穿後再決定。",
+    labelStore: "選擇店家",
+    kimonoCardOptions: "加購選項",
+    optionHair: "髮型整理",
+    optionMakeup: "精緻全妝",
+    labelNotes: "特別需求",
+    placeholderNotes: "有任何需求或問題請填寫",
+    cardContact: "聯絡資訊",
+    labelName: "姓名",
+    placeholderName: "您的姓名",
+    labelContact: "微信 / WhatsApp / LINE",
+    placeholderContact: "帳號或電話號碼",
+    labelEmail: "電子郵件（選填）",
+    placeholderEmail: "your@email.com",
+    btnSubmitKimono: "送出和服預訂申請",
+    charterTitle: "包車服務",
+    charterDesc: "機場接送與包車一日遊。中文司機。所有過路費、油費、停車費全包。",
+    typeTour: "包車遊",
+    typeTransfer: "機場 / 車站接送",
+    tourCardDate: "日期與天數",
+    labelDays: "用車天數",
+    unitDay: "天",
+    tourCardRoute: "行程路線",
+    labelDeparture: "出發城市",
+    labelVia: "途經城市（選填）",
+    labelDestination: "終點城市",
+    btnAddVia: "＋ 新增途經城市",
+    tourCardVehicle: "車型與乘客",
+    labelCarType: "車型",
+    car7: "7座豪華（阿法）— 基本",
+    car10: "10座小巴（海獅）+¥5,000/天",
+    car14: "14座 +¥20,000/天",
+    car14p: "14座以上 — 請洽客服",
+    car10t: "10座小巴（海獅）",
+    labelNumVehicles: "車輛數",
+    labelAdults: "成人",
+    labelLuggage: "行李（24吋）",
+    priceLabel: "預估費用",
+    priceNote: "僅供參考，最終費用確認後通知。過路費、油費、停車費全包。",
+    cardNotes: "備註",
+    placeholderTourNotes: "行程安排、特別需求等",
+    placeholderTransferNotes: "例如：方向（機場→民宿）、其他需求",
+    transferCardRoute: "選擇路線",
+    transferRouteNote: "來回同價，請在備註說明方向。",
+    routeKixOsaka: "關西機場 ⇔ 大阪",
+    routeKixOsakaSub: "KIX ⇔ 大阪市區",
+    routeKixKyoto: "關西機場 ⇔ 京都",
+    routeKixKyotoSub: "KIX ⇔ 京都市區",
+    routeOsakaKyoto: "大阪 ⇔ 京都",
+    routeOsakaKyotoSub: "大阪 ⇔ 京都市區",
+    transferCardVehicle: "車型與乘客",
+    labelTransferDir: "方向",
+    dirToB: "A → B（正向）",
+    dirToA: "B → A（反向）",
+    transferCardFlight: "日期、時間與航班",
+    labelTime: "時間",
+    labelFlight: "航班號（若有）",
+    btnSubmitTransfer: "送出接送預訂申請",
+    btnSubmitTour: "送出包車預訂申請",
+    optSelect: "— 請選擇 —",
+    cityKyoto: "京都",
+    cityOsaka: "大阪",
+    cityNara: "奈良",
+    cityKobe: "神戶",
+    cityNagoya: "名古屋",
+    cityHiroshima: "廣島",
+    cityTokyo: "東京",
+    modalTitle: "申請已收到！",
+    modalMsg: "感謝您！我們會在24小時內與您聯絡確認預訂細節。",
+    modalClose: "確定",
+    footerText: "京都民宿客服 · 如有疑問請透過微信或WhatsApp聯繫我們",
+    pricePerDay: "/ 天",
+    totalPrice: "合計",
+    baseFee: "基本費用",
+    crossCityFee: "跨城市附加費",
+    carTypeFee: "車型升級費",
+    daysFee: "× 天數",
+    vehiclesFee: "× 車輛數",
+    consultMsg: "請聯絡客服報價",
+    removing: "刪除",
+  },
+  ko: {
+    heroLabel: "부가 서비스",
+    heroTitle: "교토 체험",
+    heroSub: "기모노 체험 · 전세 차량 · 공항 픽업",
+    tabKimono: "기모노",
+    tabCharter: "전세 차량",
+    kimonoTitle: "기모노 체험 예약",
+    kimonoDesc: "제휴 매장에서 기모노 체험을 예약하세요. 10% 할인 혜택이 있습니다. 스타일은 매장에서 선택하실 수 있습니다.",
+    chipDiscount: "10% 할인",
+    chipLang: "중국어 직원 상주",
+    kimonoCardDate: "날짜 및 시간",
+    labelDate: "희망 날짜",
+    labelTimeSlot: "희망 시간대",
+    kimonoCardPeople: "인원수",
+    labelFemale: "👩 여성 (성인)",
+    labelMale: "👨 남성 (성인)",
+    labelChildren: "🧒 어린이 (12세 이하)",
+    kimonoCardStore: "매장 선택",
+    kimonoStoreNote: "스타일은 매장에서 선택하실 수 있습니다. 각 매장에 약 1,000벌의 기모노가 준비되어 있습니다.",
+    labelStore: "희망 매장",
+    kimonoCardOptions: "추가 옵션",
+    optionHair: "헤어 스타일링",
+    optionMakeup: "풀 메이크업",
+    labelNotes: "특별 요청사항",
+    placeholderNotes: "요청사항을 입력해 주세요",
+    cardContact: "연락처 정보",
+    labelName: "성함",
+    placeholderName: "성함을 입력해 주세요",
+    labelContact: "위챗 / WhatsApp / LINE",
+    placeholderContact: "아이디 또는 전화번호",
+    labelEmail: "이메일 (선택)",
+    placeholderEmail: "이메일 주소",
+    btnSubmitKimono: "기모노 예약 신청",
+    charterTitle: "전세 차량 서비스",
+    charterDesc: "공항 픽업 및 관광 투어용 전세 차량. 중국어 구사 가능 운전기사. 통행료, 연료비, 주차비 포함.",
+    typeTour: "관광 투어",
+    typeTransfer: "공항 / 역 픽업",
+    tourCardDate: "날짜 및 기간",
+    labelDays: "사용 일수",
+    unitDay: "일",
+    tourCardRoute: "경로",
+    labelDeparture: "출발 도시",
+    labelVia: "경유 도시 (선택)",
+    labelDestination: "도착 도시",
+    btnAddVia: "+ 경유 도시 추가",
+    tourCardVehicle: "차량 및 탑승인원",
+    labelCarType: "차종",
+    car7: "7인승 (알파드) — 기본",
+    car10: "10인승 (하이에이스) +¥5,000/일",
+    car14: "14인승 +¥20,000/일",
+    car14p: "14인승 이상 — 문의 필요",
+    car10t: "10인승 (하이에이스)",
+    labelNumVehicles: "차량 대수",
+    labelAdults: "성인",
+    labelLuggage: "수하물 (24인치)",
+    priceLabel: "예상 요금",
+    priceNote: "참고 금액입니다. 최종 요금은 예약 확인 후 안내해 드립니다.",
+    cardNotes: "메모",
+    placeholderTourNotes: "희망 일정, 특별 요청사항 등",
+    placeholderTransferNotes: "예: 방향 (공항→숙소), 기타 요청",
+    transferCardRoute: "경로 선택",
+    transferRouteNote: "왕복 동일 요금입니다. 방향은 메모란에 기재해 주세요.",
+    routeKixOsaka: "간사이 공항 ⇔ 오사카",
+    routeKixOsakaSub: "KIX ⇔ 오사카 시내",
+    routeKixKyoto: "간사이 공항 ⇔ 교토",
+    routeKixKyotoSub: "KIX ⇔ 교토 시내",
+    routeOsakaKyoto: "오사카 ⇔ 교토",
+    routeOsakaKyotoSub: "오사카 ⇔ 교토 시내",
+    transferCardVehicle: "차량 및 탑승인원",
+    labelTransferDir: "방향",
+    dirToB: "A → B (순방향)",
+    dirToA: "B → A (역방향)",
+    transferCardFlight: "날짜, 시간 및 항공편",
+    labelTime: "시간",
+    labelFlight: "항공편 번호 (해당 시)",
+    btnSubmitTransfer: "픽업 예약 신청",
+    btnSubmitTour: "투어 예약 신청",
+    optSelect: "— 선택 —",
+    cityKyoto: "교토",
+    cityOsaka: "오사카",
+    cityNara: "나라",
+    cityKobe: "고베",
+    cityNagoya: "나고야",
+    cityHiroshima: "히로시마",
+    cityTokyo: "도쿄",
+    modalTitle: "신청이 접수되었습니다!",
+    modalMsg: "감사합니다! 24시간 이내에 연락드리겠습니다.",
+    modalClose: "확인",
+    footerText: "교토 게스트 서비스 · 문의는 위챗 또는 WhatsApp으로",
+    pricePerDay: "/ 일",
+    totalPrice: "합계",
+    baseFee: "기본 요금",
+    crossCityFee: "도시 간 추가 요금",
+    carTypeFee: "차량 업그레이드",
+    daysFee: "× 일수",
+    vehiclesFee: "× 차량 수",
+    consultMsg: "요금 문의 필요",
+    removing: "삭제",
+  },
+  es: {
+    heroLabel: "Servicios Opcionales",
+    heroTitle: "Experiencia Kioto",
+    heroSub: "Kimono · Tour Privado · Traslado Aeropuerto",
+    tabKimono: "Kimono",
+    tabCharter: "Auto Privado",
+    kimonoTitle: "Reserva de Kimono",
+    kimonoDesc: "Reserva tu experiencia de kimono en nuestras tiendas asociadas con 10% de descuento. El estilo se elige en la tienda con ~1,000 opciones disponibles.",
+    chipDiscount: "10% Descuento",
+    chipLang: "Personal en chino",
+    kimonoCardDate: "Fecha y Hora",
+    labelDate: "Fecha Preferida",
+    labelTimeSlot: "Hora de Llegada",
+    kimonoCardPeople: "Número de Personas",
+    labelFemale: "👩 Adultos Mujeres",
+    labelMale: "👨 Adultos Hombres",
+    labelChildren: "🧒 Niños (menos de 12)",
+    kimonoCardStore: "Selección de Tienda",
+    kimonoStoreNote: "El estilo se elige en la tienda. Cada tienda tiene ~1,000 estilos de kimono disponibles.",
+    labelStore: "Tienda Preferida",
+    kimonoCardOptions: "Opciones Adicionales",
+    optionHair: "Peinado",
+    optionMakeup: "Maquillaje Completo",
+    labelNotes: "Solicitudes Especiales",
+    placeholderNotes: "Cualquier solicitud o pregunta...",
+    cardContact: "Información de Contacto",
+    labelName: "Tu Nombre",
+    placeholderName: "Tu nombre",
+    labelContact: "WeChat / WhatsApp / LINE",
+    placeholderContact: "Tu ID o número",
+    labelEmail: "Email (opcional)",
+    placeholderEmail: "tu@email.com",
+    btnSubmitKimono: "Enviar Solicitud de Kimono",
+    charterTitle: "Servicio de Auto Privado",
+    charterDesc: "Auto privado para traslados al aeropuerto y tours turísticos. Conductor que habla chino. Peajes, combustible y estacionamiento incluidos.",
+    typeTour: "Tour del Día",
+    typeTransfer: "Aeropuerto / Estación",
+    tourCardDate: "Fecha y Duración",
+    labelDays: "Número de Días",
+    unitDay: "día",
+    tourCardRoute: "Ruta",
+    labelDeparture: "Ciudad de Partida",
+    labelVia: "Ciudades de Paso (opcional)",
+    labelDestination: "Ciudad de Destino",
+    btnAddVia: "+ Añadir ciudad de paso",
+    tourCardVehicle: "Vehículo y Pasajeros",
+    labelCarType: "Tipo de Vehículo",
+    car7: "7 plazas (Alphard) — base",
+    car10: "10 plazas (Hiace) +¥5,000/día",
+    car14: "14 plazas +¥20,000/día",
+    car14p: "Más de 14 plazas — Consúltenos",
+    car10t: "10 plazas (Hiace)",
+    labelNumVehicles: "Número de Vehículos",
+    labelAdults: "Adultos",
+    labelLuggage: "Equipaje (maletas 24\")",
+    priceLabel: "Precio Estimado",
+    priceNote: "Solo referencial. Precio final confirmado al reservar. Peajes, combustible y estacionamiento incluidos.",
+    cardNotes: "Notas",
+    placeholderTourNotes: "Itinerario preferido, solicitudes especiales...",
+    placeholderTransferNotes: "Ej: dirección aeropuerto→hotel, necesidades especiales...",
+    transferCardRoute: "Seleccionar Ruta",
+    transferRouteNote: "El precio es el mismo en ambas direcciones. Por favor especifica la dirección en las notas.",
+    routeKixOsaka: "Aeropuerto Kansai ⇔ Osaka",
+    routeKixOsakaSub: "KIX ⇔ Centro de Osaka",
+    routeKixKyoto: "Aeropuerto Kansai ⇔ Kioto",
+    routeKixKyotoSub: "KIX ⇔ Centro de Kioto",
+    routeOsakaKyoto: "Osaka ⇔ Kioto",
+    routeOsakaKyotoSub: "Osaka ⇔ Centro de Kioto",
+    transferCardVehicle: "Vehículo y Pasajeros",
+    labelTransferDir: "Dirección",
+    dirToB: "A → B (ida)",
+    dirToA: "B → A (vuelta)",
+    transferCardFlight: "Fecha, Hora y Vuelo",
+    labelTime: "Hora",
+    labelFlight: "Número de Vuelo (si aplica)",
+    btnSubmitTransfer: "Enviar Solicitud de Traslado",
+    btnSubmitTour: "Enviar Solicitud de Tour",
+    optSelect: "— Seleccionar —",
+    cityKyoto: "Kioto",
+    cityOsaka: "Osaka",
+    cityNara: "Nara",
+    cityKobe: "Kobe",
+    cityNagoya: "Nagoya",
+    cityHiroshima: "Hiroshima",
+    cityTokyo: "Tokio",
+    modalTitle: "¡Solicitud Recibida!",
+    modalMsg: "¡Gracias! Te contactaremos en 24 horas para confirmar tu reserva.",
+    modalClose: "Aceptar",
+    footerText: "Kyoto Guest Services · ¿Preguntas? Contáctanos por WeChat o WhatsApp",
+    pricePerDay: "/ día",
+    totalPrice: "Total",
+    baseFee: "Tarifa base",
+    crossCityFee: "Suplemento por ciudad",
+    carTypeFee: "Mejora de vehículo",
+    daysFee: "× días",
+    vehiclesFee: "× vehículos",
+    consultMsg: "Contáctenos para cotización",
+    removing: "Eliminar",
+  }
+};
+
+let currentLang = 'en';
+let selectedRoute = null;
+let selectedRoutePrice7 = 0;
+let selectedRoutePrice10 = 0;
+
+// ===== LANG =====
+function setLang(lang) {
+  currentLang = lang;
+  document.body.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach((b,i) => {
+    const langs = ['en','ja','zh-TW','ko','es'];
+    b.classList.toggle('active', langs[i] === lang);
+  });
+  applyTranslations();
+  calcTourPrice();
+  calcTransferPrice();
+}
+
+function t(key) {
+  return (T[currentLang] && T[currentLang][key]) || T['en'][key] || key;
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    el.placeholder = t(key);
+  });
+  // Update select options with data-i18n
+  document.querySelectorAll('option[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  // Update remove buttons
+  document.querySelectorAll('.remove-via').forEach(btn => {
+    btn.title = t('removing');
+  });
+}
+
+// ===== TABS =====
+function switchTab(tab) {
+  document.getElementById('panel-kimono').classList.toggle('active', tab === 'kimono');
+  document.getElementById('panel-charter').classList.toggle('active', tab === 'charter');
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0 && tab==='kimono') || (i===1 && tab==='charter'));
+  });
+}
+
+// ===== CHARTER TYPE =====
+let charterType = 'tour';
+function setCharterType(type) {
+  charterType = type;
+  document.getElementById('type-tour-btn').classList.toggle('active', type === 'tour');
+  document.getElementById('type-transfer-btn').classList.toggle('active', type === 'transfer');
+  document.getElementById('tour-form').classList.toggle('hidden', type !== 'tour');
+  document.getElementById('transfer-form').classList.toggle('hidden', type !== 'transfer');
+}
+
+// ===== VIA CITIES =====
+let viaCount = 0;
+function addVia() {
+  viaCount++;
+  const id = 'via-' + viaCount;
+  const row = document.createElement('div');
+  row.className = 'via-row';
+  row.id = 'row-' + id;
+  row.innerHTML = `
+    <select id="${id}" onchange="calcTourPrice()">
+      <option value="">${t('optSelect')}</option>
+      <option value="京都 Kyoto">${t('cityKyoto')}</option>
+      <option value="大阪 Osaka">${t('cityOsaka')}</option>
+      <option value="奈良 Nara">${t('cityNara')}</option>
+      <option value="神戸 Kobe">${t('cityKobe')}</option>
+      <option value="名古屋 Nagoya">${t('cityNagoya')}</option>
+      <option value="広島 Hiroshima">${t('cityHiroshima')}</option>
+      <option value="東京 Tokyo">${t('cityTokyo')}</option>
+    </select>
+    <button type="button" class="remove-via" onclick="removeVia('row-${id}')" title="${t('removing')}">✕</button>
+  `;
+  document.getElementById('via-list').appendChild(row);
+  calcTourPrice();
+}
+function removeVia(rowId) {
+  const el = document.getElementById(rowId);
+  if (el) el.remove();
+  calcTourPrice();
+}
+function getViaCities() {
+  return Array.from(document.querySelectorAll('#via-list select'))
+    .map(s => s.value).filter(v => v !== '');
+}
+
+// ===== PRICE CALC (TOUR) =====
+function calcTourPrice() {
+  const carType = document.getElementById('t-cartype').value;
+  const days = parseInt(document.getElementById('t-days').value) || 1;
+  const vehicles = parseInt(document.getElementById('t-vehicles').value) || 1;
+  const departure = document.getElementById('t-depart').value;
+  const destination = document.getElementById('t-dest').value;
+  const via = getViaCities();
+  const priceEl = document.getElementById('tour-price-display');
+  const bdEl = document.getElementById('tour-price-breakdown');
+
+  if (carType === '14+') {
+    priceEl.innerHTML = `<span class="price-consult">${t('consultMsg')}</span>`;
+    bdEl.style.display = 'none';
+    return;
+  }
+  if (!departure && !destination && via.length === 0) {
+    priceEl.textContent = '—';
+    bdEl.style.display = 'none';
+    return;
+  }
+
+  // Cross-city: total stops - 1, each stop after departure = +5000
+  const allStops = [departure, ...via, destination].filter(s => s !== '');
+  const crossCityCount = Math.max(0, allStops.length - 1);
+  const crossCityFee = crossCityCount * 5000;
+
+  let basePerDay = 50000;
+  let carUpgrade = 0;
+  if (carType === '10') carUpgrade = 5000;
+  if (carType === '14') carUpgrade = 20000;
+
+  const dailyPrice = basePerDay + carUpgrade + crossCityFee;
+  const total = dailyPrice * days * vehicles;
+
+  priceEl.textContent = '¥' + total.toLocaleString();
+
+  // Breakdown
+  let bdHTML = '';
+  bdHTML += `<div class="price-breakdown-item"><span>${t('baseFee')}</span><span>¥50,000</span></div>`;
+  if (carUpgrade > 0) bdHTML += `<div class="price-breakdown-item"><span>${t('carTypeFee')}</span><span>+¥${carUpgrade.toLocaleString()}</span></div>`;
+  if (crossCityFee > 0) bdHTML += `<div class="price-breakdown-item"><span>${t('crossCityFee')} ×${crossCityCount}</span><span>+¥${crossCityFee.toLocaleString()}</span></div>`;
+  if (days > 1) bdHTML += `<div class="price-breakdown-item"><span>${t('daysFee')} ${days}</span><span>×${days}</span></div>`;
+  if (vehicles > 1) bdHTML += `<div class="price-breakdown-item"><span>${t('vehiclesFee')} ${vehicles}</span><span>×${vehicles}</span></div>`;
+  bdHTML += `<div class="price-breakdown-item" style="color:rgba(255,255,255,0.9);font-weight:500;margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.15)"><span>${t('totalPrice')}</span><span>¥${total.toLocaleString()}</span></div>`;
+  bdEl.innerHTML = bdHTML;
+  bdEl.style.display = 'block';
+}
+
+// ===== PRICE CALC (TRANSFER) =====
+function selectRoute(el, routeKey, price7, price10) {
+  document.querySelectorAll('.route-item').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedRoute = routeKey;
+  selectedRoutePrice7 = price7;
+  selectedRoutePrice10 = price10;
+  calcTransferPrice();
+}
+
+function calcTransferPrice() {
+  if (!selectedRoute) return;
+  const carType = document.getElementById('tr-cartype').value;
+  const price = carType === '7' ? selectedRoutePrice7 : selectedRoutePrice10;
+  document.getElementById('transfer-price-display').textContent = '¥' + price.toLocaleString();
+}
+
+// ===== FORMSPREE SUBMIT =====
+// SETUP: Replace 'YOUR_FORM_ID' with your actual Formspree form ID
+// Register free at https://formspree.io → Create form → copy the ID (e.g. xabc1234)
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjglajkg';
+
+async function submitToFormspree(data) {
+  const resp = await fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!resp.ok) throw new Error('Submit failed');
+  return resp.json();
+}
+
+function setSubmitting(btn, loading) {
+  if (loading) {
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span>${btn.textContent.trim()}`;
+  } else {
+    btn.disabled = false;
+    btn.innerHTML = btn.getAttribute('data-orig') || btn.textContent;
+  }
+}
+
+function showModal() {
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+// ===== KIMONO SUBMIT =====
+document.getElementById('kimono-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.submit-btn');
+  if (!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
+  setSubmitting(btn, true);
+  
+  const via = getViaCities();
+  const data = {
+    _subject: '[Kimono] New Booking Request',
+    service: 'Kimono Experience',
+    date: document.getElementById('k-date').value,
+    timeSlot: document.getElementById('k-time').value,
+    femaleAdults: document.getElementById('k-female').value,
+    maleAdults: document.getElementById('k-male').value,
+    children: document.getElementById('k-children').value,
+    store: document.getElementById('k-store').value,
+    hairStyling: document.getElementById('k-hair').checked ? 'Yes' : 'No',
+    makeup: document.getElementById('k-makeup').checked ? 'Yes' : 'No',
+    notes: document.getElementById('k-notes').value,
+    name: document.getElementById('k-name').value,
+    contact: document.getElementById('k-contact').value,
+    email: document.getElementById('k-email').value,
+    language: currentLang,
+  };
+  
+  try {
+    await submitToFormspree(data);
+    this.reset();
+    showModal();
+  } catch(err) {
+    alert('Submission failed. Please try again or contact us directly.');
+  }
+  setSubmitting(btn, false);
+});
+
+// ===== TOUR SUBMIT =====
+document.getElementById('tour-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.submit-btn');
+  if (!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
+  setSubmitting(btn, true);
+  
+  const via = getViaCities();
+  const carType = document.getElementById('t-cartype').value;
+  const vehicles = document.getElementById('t-vehicles').value;
+  const days = document.getElementById('t-days').value;
+  const departure = document.getElementById('t-depart').value;
+  const destination = document.getElementById('t-dest').value;
+  const priceEl = document.getElementById('tour-price-display');
+  
+  const data = {
+    _subject: '[Charter Tour] New Booking Request',
+    service: 'Charter Tour',
+    date: document.getElementById('t-date').value,
+    days,
+    departure,
+    viaCities: via.join(', ') || 'None',
+    destination,
+    carType: carType + '-seater',
+    vehicles,
+    adults: document.getElementById('t-adults').value,
+    luggage: document.getElementById('t-luggage').value,
+    estimatedPrice: priceEl.textContent,
+    notes: document.getElementById('t-notes').value,
+    name: document.getElementById('t-name').value,
+    contact: document.getElementById('t-contact').value,
+    email: document.getElementById('t-email').value,
+    language: currentLang,
+  };
+  
+  try {
+    await submitToFormspree(data);
+    this.reset();
+    document.getElementById('via-list').innerHTML = '';
+    calcTourPrice();
+    showModal();
+  } catch(err) {
+    alert('Submission failed. Please try again or contact us directly.');
+  }
+  setSubmitting(btn, false);
+});
+
+// ===== TRANSFER SUBMIT =====
+document.getElementById('transfer-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!selectedRoute) {
+    alert('Please select a route.');
+    return;
+  }
+  const btn = this.querySelector('.submit-btn');
+  if (!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
+  setSubmitting(btn, true);
+  
+  const priceEl = document.getElementById('transfer-price-display');
+  const routeNames = {
+    'kix-osaka': 'Kansai Airport ⇔ Osaka',
+    'kix-kyoto': 'Kansai Airport ⇔ Kyoto',
+    'osaka-kyoto': 'Osaka ⇔ Kyoto',
+  };
+  
+  const data = {
+    _subject: '[Transfer] New Booking Request',
+    service: 'Airport/Station Transfer',
+    route: routeNames[selectedRoute] || selectedRoute,
+    direction: document.getElementById('tr-dir').value,
+    carType: document.getElementById('tr-cartype').value + '-seater',
+    adults: document.getElementById('tr-adults').value,
+    luggage: document.getElementById('tr-luggage').value,
+    date: document.getElementById('tr-date').value,
+    time: document.getElementById('tr-time').value,
+    flightNumber: document.getElementById('tr-flight').value,
+    estimatedPrice: priceEl.textContent,
+    notes: document.getElementById('tr-notes').value,
+    name: document.getElementById('tr-name').value,
+    contact: document.getElementById('tr-contact').value,
+    email: document.getElementById('tr-email').value,
+    language: currentLang,
+  };
+  
+  try {
+    await submitToFormspree(data);
+    this.reset();
+    selectedRoute = null;
+    document.querySelectorAll('.route-item').forEach(r => r.classList.remove('selected'));
+    document.getElementById('transfer-price-display').textContent = '—';
+    showModal();
+  } catch(err) {
+    alert('Submission failed. Please try again or contact us directly.');
+  }
+  setSubmitting(btn, false);
+});
+
+// Set min date to today
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type="date"]').forEach(el => el.min = today);
+
+// Init
+applyTranslations();
+</script>
+</body>
+</html>
